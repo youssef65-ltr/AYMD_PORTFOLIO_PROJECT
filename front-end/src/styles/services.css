@@ -1,0 +1,265 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;1,900&display=swap');
+
+.services-section , * {
+    font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.services-section {
+    background: #000000;
+    padding: 80px 0 120px;
+    max-width: 100%;
+
+}
+.section-header{
+  max-width:1000px;
+  margin:0 auto 60px;
+  padding:0 40px;
+}
+
+.section-title{
+  font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:700;
+  color:#ffffff;
+  line-height:1.1;
+  letter-spacing:-0.02em;
+
+}
+
+.section-highlight{
+  font-style:italic;
+  color:#1a78c2;
+}
+
+.image-wrapper{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(10,42,74,0.15);
+}
+
+.image-slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transform:scale(.97);
+  transition:opacity .5s ease, transform .5s ease;
+  z-index:1;
+}
+
+.image-slide.active{
+  opacity:1;
+  transform:scale(1);
+  z-index:2;
+}
+
+.main-image{
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  object-fit:cover;
+  display:block;
+}
+
+.image-overlay{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:linear-gradient(to top, rgba(10,30,61,.75), transparent);
+  padding:28px 20px 18px;
+}
+
+.image-number{
+  font-style:italic;
+  color:#87ceeb;
+  font-size:.78rem;
+  margin-bottom:4px;
+  letter-spacing:.1em;
+}
+
+.image-title{
+  color:#fff;
+  font-size:1rem;
+  font-weight:400;
+}
+
+.dots-container{
+  display:flex;
+  gap:8px;
+  margin-top:18px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:4px;
+  border:none;
+  cursor:pointer;
+  background:#b0cce6;
+  transition:all .3s ease;
+  padding:0;
+}
+
+.dot.active{
+  width:24px;
+  background:#1a78c2;
+}
+
+.right-panel{
+  flex:1;
+}
+
+.list-item{
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(32px);
+  position:relative;
+}
+
+.list-item.active .item-number{
+  color:#fdfdfd;
+}
+
+.list-item.active .item-title{
+  color:#3c68ab;
+}
+
+.list-item.active .item-desc{
+  max-height:120px;
+  opacity:1;
+  margin-bottom:14px;
+}
+
+.list-item.active .tags-container{
+  max-height:60px;
+  opacity:1;
+}
+
+.list-item.active .bottom-line{
+  width:100%;
+}
+
+.item-number{
+  font-size:.82rem;
+  font-style:italic;
+  color:#8ab0cc;
+  margin-bottom:10px;
+  transition:color .3s;
+}
+
+.item-title{
+  font-size:clamp(1.3rem,2.8vw,1.75rem);
+  font-weight:600;
+  color:#e4e4e4;
+  letter-spacing:-0.01em;
+  margin-bottom:14px;
+  transition:color .3s;
+}
+
+.item-desc{
+  font-size:.92rem;
+  color:#ffffff;
+  line-height:1.8;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:max-height .4s ease, opacity .35s ease;
+}
+
+.tags-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:max-height .4s ease .05s, opacity .35s ease .05s;
+}
+
+.tag{
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  border:1px solid rgba(26,120,194,.3);
+  color:#1a78c2;
+  padding:4px 12px;
+  border-radius:2px;
+  background:rgba(26,120,194,.05);
+}
+
+.bottom-line{
+  position:absolute;
+  bottom:0;
+  left:0;
+  height:1px;
+  width:0;
+  background:#1a78c2;
+  transition:width .5s ease;
+}
+
+.bottom-border{
+  border-top:1px solid rgba(26,120,194,.18);
+}
+
+/* Responsive styles */
+.main-row {
+  display: flex;
+  align-items: flex-start;
+  max-width: 80%;
+  margin: 0 auto;
+  padding: 0 40px;
+  gap: 60px;
+}
+
+.left-panel {
+  position: sticky;
+  top: 50px;
+  width: 600px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.mobile-image {
+  display: none;
+}
+
+.list-item {
+  padding: 32px 0;
+  border-top: 1px solid rgba(26,120,194,0.18);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .main-row {
+    flex-direction: column;
+    gap: 40px;
+    max-width: 100%;
+    padding: 0 20px;
+  }
+
+  .left-panel {
+    display: none;
+  }
+
+  .mobile-image {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .list-item {
+    padding: 20px 0;
+  }
+}
