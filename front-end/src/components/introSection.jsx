@@ -1,3 +1,5 @@
+import '../styles/introSection.css'
+
 export default function IntroSection() {
     return (
         <section className="IntroSection">

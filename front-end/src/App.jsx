@@ -5,6 +5,7 @@ import IntroSection from "./components/introSection"
 import Header from "./components/header"
 import { Route, Routes } from "react-router-dom"
 import Login from "./components/login"
+import Footer from "./components/footer"
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
             <IntroSection></IntroSection>
             <ServicesSection></ServicesSection>
             <Carousel3D></Carousel3D>
+            <Footer></Footer>
           </>
         }></Route>
 
