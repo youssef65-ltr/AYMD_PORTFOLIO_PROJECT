@@ -12,7 +12,7 @@
   --footer-text: #c8c8d0;
   --footer-muted: #55555f;
   --footer-accent: #1a78c2;       /* electric lime */
-  --footer-accent-glow: rgba(232, 255, 71, 0.18);
+  --footer-accent-glow: #1a78c22e;
   --footer-error: #d61818;
   --footer-radius: 14px;
   --footer-transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);

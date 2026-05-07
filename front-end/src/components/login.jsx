@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { Navigate } from "react-router-dom";
 
 export default function Login() {
     const [formData, setFormData] = useState({
@@ -17,6 +18,10 @@ export default function Login() {
             [e.target.name]: e.target.value
         });
     };
+    // check id is loged in :
+    if (localStorage.getItem("token")) {
+        return (<Navigate to="/addClient" replace={true}></Navigate>);
+    }
 
     // Submit form
     const handleSubmit = async (e) => {
@@ -36,14 +41,12 @@ export default function Login() {
 
             if (data.success) {
                 localStorage.setItem("token", data.token);
-                setMessage("Login success");
-            } else {
-                setMessage(data.message);
+                return (<Navigate to="/addClient" replace={true}></Navigate>);
             }
+            setMessage(data.message);
 
         } catch (error) {
             setMessage(error.message);
-
         }
 
         setLoading(false);
@@ -53,7 +56,7 @@ export default function Login() {
         <div style={styles.container}>
             <form style={styles.form} onSubmit={handleSubmit}>
                 <h2 style={styles.title}>Admin Login</h2>
-
+                
                 <input
                     type="text"
                     name="login"

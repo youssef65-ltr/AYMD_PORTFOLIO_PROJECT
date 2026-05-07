@@ -2,15 +2,14 @@ import express, { json } from "express"
 import dotenv from "dotenv"
 import mongoose from "mongoose"
 import cors from 'cors'
-
+import multer from "multer"
+import path from "path"
 
 
 import {
     index,
-    create,
     store,
     show,
-    edit,
     update,
     destroy
 } from './controllers/clientController.js';
@@ -48,8 +47,26 @@ app.get("/" , (req,res) => {
 // GET all clients
 app.get('/clients', index);
 
+/* Storage config */
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, "uploads/");
+  },
+
+  filename: function (req, file, cb) {
+    const uniqueName =
+      Date.now() + "-" + Math.round(Math.random() * 1e9);
+
+    const ext = path.extname(file.originalname);
+
+    cb(null, uniqueName + ext);
+  },
+});
+
+const upload = multer({ storage });
+
 // POST store new client
-app.post('/clients', store);
+app.post('/clients', upload.single('image') , store);
 
 // GET one client
 app.get('/clients/:id', show);

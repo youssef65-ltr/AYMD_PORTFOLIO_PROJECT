@@ -3,16 +3,14 @@ import ServicesSection from "./components/services"
 import Carousel3D from "./components/sliderEffect"
 import IntroSection from "./components/introSection"
 import Header from "./components/header"
-import { Route, Routes } from "react-router-dom"
+import { Route, Routes ,Navigate } from "react-router-dom"
 import Login from "./components/login"
 import Footer from "./components/footer"
+import AddClient from "./components/addClient"
 
 export default function App() {
   return (
     <div className="App">
-
-
-
       <Routes>
         <Route path="/login" element={<Login></Login>}></Route>
         <Route path="/" element={
@@ -23,8 +21,8 @@ export default function App() {
             <Carousel3D></Carousel3D>
             <Footer></Footer>
           </>
-        }></Route>
-
+        }/>
+          <Route path="/addClient" element={<AddClient/>}/>
 
       </Routes>
     </div>

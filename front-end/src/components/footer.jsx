@@ -2,6 +2,7 @@ import { useState } from "react";
 import "../styles/footer.css"
 import logo from "../assets/logoaymd.png"
 import emailjs from "emailjs-com";
+import {Link} from "react-router-dom";
 
 
 export default function Footer() {
@@ -60,6 +61,8 @@ export default function Footer() {
                                 {item}
                             </a>
                         ))}
+                        {/* admin login */}
+                        <Link className="footer__nav-link" to="/login">admin</Link>
                     </nav>
 
                 </div>
