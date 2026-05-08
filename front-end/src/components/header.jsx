@@ -11,7 +11,7 @@ export default function Header() {
                 <Link to="/">QUI SOMMES-NOUS</Link>
                 <Link to="/">NOS SOLUTIONS</Link>
                 <Link to="/">CONTACT</Link>
-                <Link to="/">BLOG</Link>
+                <Link to="/blog">BLOG</Link>
             </div>
         </header>
     )

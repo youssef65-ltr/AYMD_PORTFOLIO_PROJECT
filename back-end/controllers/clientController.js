@@ -10,7 +10,6 @@ export const index = async (req, res) => {
     }catch (err) {
         res.json({success : false , message : err.message});
     }
-    
 };
 
 export const store = async (req, res) => {

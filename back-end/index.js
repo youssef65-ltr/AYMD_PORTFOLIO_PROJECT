@@ -4,6 +4,7 @@ import mongoose from "mongoose"
 import cors from 'cors'
 import multer from "multer"
 import path from "path"
+import { fileURLToPath } from "url"
 
 
 import {
@@ -27,6 +28,17 @@ app.use(cors({
    credentials: true
 }));
 
+// ==================================================================================
+// this part of code udes for access to uploaded images from back-end to front-end  |
+// Replicate __dirname in ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// for reading image from uploads :
+app.use("/uploads",express.static(path.join(__dirname , "uploads")))
+//                                                                                  |
+// ==================================================================================
+
 // connection to monogoDB :
 mongoose.connect(`mongodb://127.0.0.1:27017/${process.env.DB_NAME}`);
 
@@ -47,7 +59,9 @@ app.get("/" , (req,res) => {
 // GET all clients
 app.get('/clients', index);
 
-/* Storage config */
+
+// ==================================================================================
+// this part of code used for storing images in uploads forlder                     |
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, "uploads/");
@@ -62,8 +76,9 @@ const storage = multer.diskStorage({
     cb(null, uniqueName + ext);
   },
 });
-
 const upload = multer({ storage });
+//                                                                                  |
+// ==================================================================================
 
 // POST store new client
 app.post('/clients', upload.single('image') , store);

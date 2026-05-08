@@ -1,8 +1,11 @@
 
 import React, { useState } from "react";
 import axios from "axios";
+import {useNavigate } from "react-router-dom"
+import "../styles/addClient.css"
 
 export default function AddClient() {
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     ProjectName: "",
     entrepriseName: "",
@@ -33,9 +36,9 @@ export default function AddClient() {
     data.append("email", formData.email);
     data.append("image", formData.image);
 
-    console.log("Sending FormData...");
+    setMessage("Sending FormData...");
     try {
-        await axios.post("http://localhost:5050/clients" , data).then((e) => {
+        await axios.post("http://localhost:5050/clients" , data , {headers : {"Content-Type":"multipart/form-data"}}).then((e) => {
           setMessage(e.data.message) 
         })
     }catch (err) {
@@ -45,73 +48,76 @@ export default function AddClient() {
   };
 
   return (
-    <form onSubmit={handleSubmit} encType="multipart/form-data">
-      <div>
-        <label>Project Name</label>
-        <input
-          type="text"
-          name="ProjectName"
-          value={formData.ProjectName}
-          onChange={handleChange}
-          required
-        />
-      </div>
+    <section id="addClientSection">
+      <button className="return" onClick={()=> navigate(-1)}>Go Back</button>
+      <form onSubmit={handleSubmit} encType="multipart/form-data" id="addClientForm">
+        <div>
+          <label>Project Name</label>
+          <input
+            type="text"
+            name="ProjectName"
+            value={formData.ProjectName}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-      <div>
-        <label>Entreprise Name</label>
-        <input
-          type="text"
-          name="entrepriseName"
-          value={formData.entrepriseName}
-          onChange={handleChange}
-          required
-        />
-      </div>
+        <div>
+          <label>Entreprise Name</label>
+          <input
+            type="text"
+            name="entrepriseName"
+            value={formData.entrepriseName}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-      <div>
-        <label>Description</label>
-        <textarea
-          name="discription"
-          value={formData.discription}
-          onChange={handleChange}
-          required
-        />
-      </div>
+        <div>
+          <label>Description</label>
+          <textarea
+            name="discription"
+            value={formData.discription}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-      <div>
-        <label>Phone</label>
-        <input
-          type="number"
-          name="phone"
-          value={formData.phone}
-          onChange={handleChange}
-          required
-        />
-      </div>
+        <div>
+          <label>Phone</label>
+          <input
+            type="number"
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-      <div>
-        <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-      </div>
+        <div>
+          <label>Email</label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-      <div>
-        <label>Image</label>
-        <input
-          type="file"
-          name="image"
-          accept="image/*"
-          onChange={handleChange}
-          required
-        />
-      </div>
-      {message !== "" && <h1>{message}</h1>}
-      <button type="submit">Add Client</button>
-    </form>
+        <div>
+          <label>Image</label>
+          <input
+            type="file"
+            name="image"
+            accept="image/*"
+            onChange={handleChange}
+            required
+          />
+        </div>
+        {message !== "" && <h1>{message}</h1>}
+        <button type="submit">Add Client</button>
+      </form>
+    </section>
   );
 }

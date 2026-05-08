@@ -7,6 +7,7 @@ import { Route, Routes ,Navigate } from "react-router-dom"
 import Login from "./components/login"
 import Footer from "./components/footer"
 import AddClient from "./components/addClient"
+import Blog from "./components/blog"
 
 export default function App() {
   return (
@@ -23,7 +24,7 @@ export default function App() {
           </>
         }/>
           <Route path="/addClient" element={<AddClient/>}/>
-
+          <Route path="/blog" element={<Blog></Blog>}/>
       </Routes>
     </div>
   )
