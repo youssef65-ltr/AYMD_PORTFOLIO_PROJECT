@@ -1,0 +1,203 @@
+#clientsControle {
+  min-height: 100vh;
+  background: #0a0a0c;
+  padding: 4rem 2rem;
+  box-sizing: border-box;
+}
+
+.cc-header {
+  max-width: 1100px;
+  margin: 0 auto 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-addClient {
+  font-weight: 700;
+  color: #f0f0f2;
+  margin: 0;
+  text-decoration: none;
+  border: solid 1px white;
+  width: fit-content;
+  padding: 10px;
+}
+
+.cc-sub {
+  font-size: 13px;
+  color: #444;
+  margin: 0;
+}
+
+.cc-table-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  border: 0.5px solid #1e1e24;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+.cc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cc-table thead tr {
+  border-bottom: 0.5px solid #1e1e24;
+}
+
+.cc-table thead th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #444;
+  background: #0e0e11;
+  white-space: nowrap;
+}
+
+.cc-table thead th:first-child {
+  border-radius: 14px 0 0 0;
+}
+
+.cc-table thead th:last-child {
+  border-radius: 0 14px 0 0;
+}
+
+.cc-table tbody tr {
+  border-bottom: 0.5px solid #1a1a1f;
+  transition: background 0.2s;
+}
+
+.cc-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.cc-table tbody tr:hover {
+  background: #111116;
+}
+
+.cc-table td {
+  padding: 14px 18px;
+  color: #888;
+  vertical-align: middle;
+}
+
+.cc-id {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #333 !important;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 0.5px solid #1e1e24;
+  display: block;
+  transition: transform 0.25s;
+}
+
+.cc-table tbody tr:hover .cc-img {
+  transform: scale(1.06);
+}
+
+.cc-bold {
+  font-weight: 600;
+  color: #eeeef2 !important;
+}
+
+.cc-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a78c2;
+  background: rgba(26, 120, 194, 0.1);
+  border: 0.5px solid rgba(26, 120, 194, 0.25);
+  border-radius: 20px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.cc-desc {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-mono {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+}
+
+.cc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-btn-delete,
+.cc-btn-update {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0.5px solid transparent;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.cc-btn-delete {
+  background: rgba(194, 40, 40, 0.08);
+  border-color: rgba(194, 40, 40, 0.2);
+  color: #c85050;
+}
+
+.cc-btn-delete:hover {
+  background: rgba(194, 40, 40, 0.15);
+  border-color: rgba(194, 40, 40, 0.4);
+}
+
+.cc-btn-update {
+  background: rgba(26, 120, 194, 0.08);
+  border-color: rgba(26, 120, 194, 0.2);
+  color: #1a78c2;
+}
+
+.cc-btn-update:hover {
+  background: rgba(26, 120, 194, 0.15);
+  border-color: rgba(26, 120, 194, 0.4);
+}
+
+.cc-btn-delete:active,
+.cc-btn-update:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  #clientsControle {
+    padding: 2rem 1rem;
+  }
+
+  .cc-title {
+    font-size: 1.5rem;
+  }
+
+  .cc-desc {
+    max-width: 120px;
+  }
+}

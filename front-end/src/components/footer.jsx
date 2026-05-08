@@ -56,11 +56,6 @@ export default function Footer() {
                     </p>
 
                     <nav className="footer__nav" aria-label="Footer navigation">
-                        {["Work", "About", "Services", "Blog"].map((item) => (
-                            <a key={item} href={`#${item.toLowerCase()}`} className="footer__nav-link">
-                                {item}
-                            </a>
-                        ))}
                         {/* admin login */}
                         <Link className="footer__nav-link" to="/login">admin</Link>
                     </nav>

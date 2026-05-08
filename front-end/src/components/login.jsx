@@ -20,7 +20,7 @@ export default function Login() {
     };
     // check id is loged in :
     if (localStorage.getItem("token")) {
-        return (<Navigate to="/addClient" replace={true}></Navigate>);
+        return (<Navigate to="/clients" replace={true}></Navigate>);
     }
 
     // Submit form
@@ -41,7 +41,7 @@ export default function Login() {
 
             if (data.success) {
                 localStorage.setItem("token", data.token);
-                return (<Navigate to="/addClient" replace={true}></Navigate>);
+                return (<Navigate to="/clients" replace={true}></Navigate>);
             }
             setMessage(data.message);
 
